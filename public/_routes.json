@@ -4,10 +4,12 @@
   "exclude": [
     "/",
     "/index.html",
+    "/sw.js",
     "/assets/*",
     "/manifest.webmanifest",
     "/icon-192.png",
     "/icon-512.png",
+    "/icon-maskable-512.png",
     "/apple-touch-icon.png",
     "/favicon.svg",
     "/robots.txt",
