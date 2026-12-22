@@ -393,9 +393,27 @@ export default function App() {
               </span>
 
               <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700">
-                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#00E599" d="M3 4.5A2.5 2.5 0 0 1 5.5 2h13A2.5 2.5 0 0 1 21 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-2.1l-6.1-7.4V22H5.5A2.5 2.5 0 0 1 3 19.5v-15z"/>
-                  <path fill="#09090b" d="M6.2 6.2h3l5.5 6.8V6.2h3v11.6h-2.7l-5.8-7.1v7.1h-3V6.2z"/>
+                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="neon-frame-grad" x1="2" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#00E5FF"/>
+                      <stop offset="100%" stopColor="#34E89E"/>
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M18.4 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h6.6"
+                    stroke="url(#neon-frame-grad)"
+                    strokeWidth="3.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M12.6 20.5v-9.4a1.1 1.1 0 0 1 1.95-.68l4.2 5.45a1.1 1.1 0 0 0 1.95-.68V6A2.5 2.5 0 0 0 18.2 3.5"
+                    stroke="#61F94E"
+                    strokeWidth="3.1"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
                 Neon
               </span>
