@@ -26,8 +26,7 @@ import {
   validateClientUrl,
 } from './lib/storage';
 
-const LIMIT_MESSAGE =
-  'Limit reached (2/2 links). Delete one link to create a new one.';
+const LIMIT_MESSAGE = 'Limit reached (2/2). Delete a link to add another.';
 
 export default function App() {
   const [origin] = useState<string>(() =>
@@ -67,10 +66,9 @@ export default function App() {
     }
     toastTimerRef.current = window.setTimeout(() => {
       setToast(null);
-    }, 2600);
+    }, 2400);
   };
 
-  // Detect ?notfound=<slug> redirect from Cloudflare Pages Functions
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const missing = params.get('notfound');
@@ -83,7 +81,6 @@ export default function App() {
     }
   }, []);
 
-  // Refresh live click counts for this browser's owned links only
   useEffect(() => {
     let cancelled = false;
     const remoteLinks = links.filter((l) => !l.localOnly && l.delete_token);
@@ -133,7 +130,6 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Close QR modal on Escape
   useEffect(() => {
     if (!qrLink) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -157,7 +153,7 @@ export default function App() {
     let slug = cleanSlug || generateLocalSlug(6);
     if (links.some((l) => l.slug === slug)) {
       if (cleanSlug) {
-        setError(`The slug "${cleanSlug}" is already in use in your local links.`);
+        setError(`"${cleanSlug}" is already in use.`);
         return;
       }
       slug = generateLocalSlug(7);
@@ -180,7 +176,7 @@ export default function App() {
     setDestinationUrl('');
     setCustomSlug('');
     setQrLink(newLink);
-    showToast('Link created (local preview mode)');
+    showToast('Link created');
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -195,7 +191,7 @@ export default function App() {
 
     const urlCheck = validateClientUrl(destinationUrl);
     if (!urlCheck.url) {
-      setError(urlCheck.error || 'Please enter a valid destination URL.');
+      setError(urlCheck.error || 'Enter a valid URL.');
       return;
     }
 
@@ -218,9 +214,7 @@ export default function App() {
       });
 
       const contentType = response.headers.get('content-type') || '';
-      const isJson = contentType.includes('application/json');
-
-      if (!isJson) {
+      if (!contentType.includes('application/json')) {
         createLocalFallbackLink(urlCheck.url, slugCheck.slug);
         return;
       }
@@ -233,12 +227,12 @@ export default function App() {
       }
 
       if (!response.ok) {
-        setError(data.error || 'Failed to shorten link. Please try again.');
+        setError(data.error || 'Could not shorten link.');
         return;
       }
 
       if (!data.slug || !data.original_url || !data.delete_token) {
-        setError('Unexpected server response. Please try again.');
+        setError('Unexpected response. Try again.');
         return;
       }
 
@@ -262,7 +256,7 @@ export default function App() {
       setDestinationUrl('');
       setCustomSlug('');
       setQrLink(created);
-      showToast('Short link created!');
+      showToast('Created');
     } catch {
       createLocalFallbackLink(urlCheck.url, slugCheck.slug);
     } finally {
@@ -292,7 +286,7 @@ export default function App() {
     copyTimerRef.current = window.setTimeout(() => {
       setCopiedSlug(null);
     }, 1800);
-    showToast('Short URL copied to clipboard');
+    showToast('Copied');
   };
 
   const handleDelete = async (link: SavedLink) => {
@@ -314,7 +308,7 @@ export default function App() {
         if (contentType.includes('application/json')) {
           const data = (await res.json()) as ApiErrorResponse;
           if (!res.ok && res.status !== 404 && !data.fallback) {
-            setError(data.error || 'Could not delete link. Please try again.');
+            setError(data.error || 'Could not delete link.');
             return;
           }
           if (res.status === 503 && data.fallback) {
@@ -329,7 +323,7 @@ export default function App() {
       if (qrLink?.slug === link.slug) {
         setQrLink(null);
       }
-      showToast('Link deleted');
+      showToast('Deleted');
     } catch {
       const next = links.filter((l) => l.slug !== link.slug);
       setLinks(next);
@@ -337,7 +331,7 @@ export default function App() {
       if (qrLink?.slug === link.slug) {
         setQrLink(null);
       }
-      showToast('Link removed locally');
+      showToast('Deleted');
     } finally {
       setDeletingSlug(null);
     }
@@ -355,16 +349,16 @@ export default function App() {
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
-    showToast('QR code downloaded');
+    showToast('Saved');
   };
 
   return (
     <div className="app-scroll-lock bg-white text-zinc-950">
-      <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 py-8 sm:py-12">
-        <main className="flex-1">
-          {/* Minimal Apple-Style Header */}
-          <header className="mb-7 text-center">
-            <div className="mx-auto mb-3.5 h-16 w-16 overflow-hidden rounded-[18px] shadow-[0_6px_24px_rgba(0,0,0,0.08)]">
+      <div className="mx-auto flex min-h-full w-full max-w-lg flex-col justify-start px-4 py-10 sm:py-14">
+        <main className="w-full">
+          {/* Ultra-Minimal Header */}
+          <header className="mb-8 text-center">
+            <div className="mx-auto mb-3.5 h-16 w-16 overflow-hidden rounded-[18px] shadow-[0_6px_22px_rgba(0,0,0,0.08)]">
               <img
                 src="/icon-192.png"
                 alt="Ec19 Cuts"
@@ -372,115 +366,92 @@ export default function App() {
                 draggable={false}
               />
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-zinc-950">
               Ec19 Cuts
             </h1>
-            <p className="mt-1 text-sm text-zinc-500">
-              Shorten links &amp; generate QR codes on your own domain.
+            <p className="mt-1 text-xs font-medium text-zinc-500">
+              Powered by{' '}
+              <span className="font-semibold text-zinc-900">HematiteLabs</span>
             </p>
             {fallbackMode && (
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
                 <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
-                Local preview mode (no DATABASE_URL connected)
+                Local mode
               </div>
             )}
           </header>
 
-          {/* Not Found Banner from /:slug redirect */}
+          {/* Not Found Banner */}
           {notFoundSlug && (
             <div
               role="alert"
-              className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+              className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900"
             >
-              <div className="flex items-start gap-2.5">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                <span>
-                  Short link{' '}
-                  <span className="font-mono font-semibold text-amber-950">
-                    {hostname}/{notFoundSlug}
-                  </span>{' '}
-                  was not found or has been deleted.
-                </span>
-              </div>
+              <span className="truncate font-mono font-medium">
+                {hostname}/{notFoundSlug} not found
+              </span>
               <button
                 type="button"
                 onClick={() => setNotFoundSlug(null)}
-                aria-label="Dismiss notification"
-                className="rounded-md p-0.5 text-amber-700 transition hover:bg-amber-100 hover:text-amber-950"
+                aria-label="Dismiss"
+                className="rounded-md p-0.5 text-amber-700 transition hover:bg-amber-100"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {/* Shortener Card */}
-          <section className="rounded-3xl border border-zinc-200/90 bg-white p-5 shadow-[0_2px_18px_rgba(0,0,0,0.04)] sm:p-6">
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div>
-                <label
-                  htmlFor="destination-url"
-                  className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-zinc-500"
-                >
-                  Destination URL
-                </label>
-                <div className="relative flex items-center">
-                  <Link2 className="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-400" />
-                  <input
-                    id="destination-url"
-                    type="url"
-                    inputMode="url"
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    placeholder="https://example.com/your-long-link"
-                    value={destinationUrl}
-                    onChange={(e) => {
-                      setDestinationUrl(e.target.value);
-                      if (error) setError(null);
-                    }}
-                    disabled={isSubmitting || isLimitReached}
-                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50/80 py-3 pl-10 pr-3.5 text-base text-zinc-950 placeholder-zinc-400 outline-none transition focus:border-zinc-900 focus:bg-white focus:ring-2 focus:ring-zinc-900/10 disabled:cursor-not-allowed disabled:opacity-50"
-                  />
-                </div>
+          {/* Clean Shortener Card */}
+          <section className="rounded-3xl border border-zinc-200/90 bg-white p-4 shadow-[0_2px_18px_rgba(0,0,0,0.04)] sm:p-5">
+            <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+              <div className="relative flex items-center">
+                <Link2 className="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-400" />
+                <input
+                  id="destination-url"
+                  type="url"
+                  inputMode="url"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder="https://example.com"
+                  aria-label="Destination URL"
+                  value={destinationUrl}
+                  onChange={(e) => {
+                    setDestinationUrl(e.target.value);
+                    if (error) setError(null);
+                  }}
+                  disabled={isSubmitting || isLimitReached}
+                  className="w-full rounded-2xl border border-zinc-200 bg-zinc-50/80 py-3 pl-10 pr-3.5 text-base text-zinc-950 placeholder-zinc-400 outline-none transition focus:border-zinc-900 focus:bg-white focus:ring-2 focus:ring-zinc-900/10 disabled:cursor-not-allowed disabled:opacity-50"
+                />
               </div>
 
-              <div>
-                <label
-                  htmlFor="custom-slug"
-                  className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-zinc-500"
-                >
-                  Custom Slug{' '}
-                  <span className="font-normal normal-case text-zinc-400">
-                    (optional)
-                  </span>
-                </label>
-                <div className="flex items-stretch overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/80 transition focus-within:border-zinc-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-zinc-900/10">
-                  <span className="flex shrink-0 items-center border-r border-zinc-200 bg-zinc-100/80 px-3 font-mono text-sm text-zinc-600">
-                    {hostname}/
-                  </span>
-                  <input
-                    id="custom-slug"
-                    type="text"
-                    autoComplete="off"
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    maxLength={32}
-                    placeholder="my-link"
-                    value={customSlug}
-                    onChange={(e) => {
-                      setCustomSlug(e.target.value.replace(/\s+/g, '-').toLowerCase());
-                      if (error) setError(null);
-                    }}
-                    disabled={isSubmitting || isLimitReached}
-                    className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-base text-zinc-950 placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                  />
-                </div>
+              <div className="flex items-stretch overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/80 transition focus-within:border-zinc-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-zinc-900/10">
+                <span className="flex shrink-0 items-center border-r border-zinc-200 bg-zinc-100/80 px-3 font-mono text-sm text-zinc-600">
+                  {hostname}/
+                </span>
+                <input
+                  id="custom-slug"
+                  type="text"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  maxLength={32}
+                  placeholder="slug"
+                  aria-label="Custom slug"
+                  value={customSlug}
+                  onChange={(e) => {
+                    setCustomSlug(e.target.value.replace(/\s+/g, '-').toLowerCase());
+                    if (error) setError(null);
+                  }}
+                  disabled={isSubmitting || isLimitReached}
+                  className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-base text-zinc-950 placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                />
               </div>
 
               {error && (
                 <div
                   role="alert"
-                  className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+                  className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2 text-sm text-red-700"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
                   <span>{error}</span>
@@ -488,10 +459,9 @@ export default function App() {
               )}
 
               {isLimitReached && (
-                <div className="flex items-center gap-2 rounded-2xl border border-zinc-200 bg-zinc-100 px-3.5 py-2.5 text-sm text-zinc-700">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-zinc-500" />
-                  <span>{LIMIT_MESSAGE}</span>
-                </div>
+                <p className="text-center text-xs font-medium text-zinc-600">
+                  {LIMIT_MESSAGE}
+                </p>
               )}
 
               <button
@@ -507,7 +477,7 @@ export default function App() {
                 ) : (
                   <>
                     <Scissors className="h-4 w-4" />
-                    Shorten &amp; Generate QR
+                    Shorten &amp; QR
                   </>
                 )}
               </button>
@@ -516,22 +486,16 @@ export default function App() {
 
           {/* My Links Feed */}
           <section className="mt-7">
-            <div className="mb-3 flex items-center justify-between px-1">
+            <div className="mb-3 px-1">
               <h2 className="text-sm font-semibold text-zinc-900">
                 My Links ({links.length}/{MAX_LINKS})
               </h2>
-              <span className="text-xs text-zinc-400">
-                Saved privately on this device
-              </span>
             </div>
 
             {links.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-zinc-200 bg-zinc-50/70 px-6 py-8 text-center">
-                <QrCode className="mx-auto mb-2 h-6 w-6 text-zinc-400" />
-                <p className="text-sm font-medium text-zinc-600">No links yet</p>
-                <p className="mt-1 text-xs text-zinc-400">
-                  Paste a URL above to create your first short link and QR code.
-                </p>
+              <div className="rounded-3xl border border-dashed border-zinc-200 bg-zinc-50/60 px-6 py-7 text-center">
+                <QrCode className="mx-auto mb-2 h-6 w-6 text-zinc-300" />
+                <p className="text-sm font-medium text-zinc-500">No links yet</p>
               </div>
             ) : (
               <ul className="space-y-3">
@@ -541,39 +505,30 @@ export default function App() {
                   return (
                     <li
                       key={link.slug}
-                      className="rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-[0_1px_8px_rgba(0,0,0,0.03)] transition hover:border-zinc-300"
+                      className="rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <a
-                              href={getShortUrl(link.slug)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="truncate font-mono text-base font-bold text-zinc-950 hover:text-zinc-700"
-                            >
-                              {getDisplayShortUrl(link.slug)}
-                            </a>
-                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-xs font-medium text-zinc-700">
-                              <MousePointerClick className="h-3 w-3 text-zinc-500" />
-                              {link.clicks} {link.clicks === 1 ? 'click' : 'clicks'}
-                            </span>
-                            {link.localOnly && (
-                              <span className="inline-flex shrink-0 items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
-                                local
-                              </span>
-                            )}
-                          </div>
-                          <p
-                            className="mt-1 truncate text-xs text-zinc-500"
-                            title={link.original_url}
-                          >
-                            {link.original_url}
-                          </p>
-                        </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <a
+                          href={getShortUrl(link.slug)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="truncate font-mono text-base font-bold text-zinc-950 hover:text-zinc-700"
+                        >
+                          {getDisplayShortUrl(link.slug)}
+                        </a>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+                          <MousePointerClick className="h-3 w-3 text-zinc-500" />
+                          {link.clicks}
+                        </span>
                       </div>
+                      <p
+                        className="mt-1 truncate text-xs text-zinc-500"
+                        title={link.original_url}
+                      >
+                        {link.original_url}
+                      </p>
 
-                      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-100 pt-3">
+                      <div className="mt-3 flex items-center gap-2 border-t border-zinc-100 pt-3">
                         <button
                           type="button"
                           onClick={() => void handleCopy(link)}
@@ -584,16 +539,11 @@ export default function App() {
                           }`}
                         >
                           {isCopied ? (
-                            <>
-                              <Check className="h-3.5 w-3.5" />
-                              Copied
-                            </>
+                            <Check className="h-3.5 w-3.5" />
                           ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              Copy
-                            </>
+                            <Copy className="h-3.5 w-3.5" />
                           )}
+                          {isCopied ? 'Copied' : 'Copy'}
                         </button>
 
                         <button
@@ -602,18 +552,17 @@ export default function App() {
                           className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-800 transition hover:bg-zinc-100 sm:flex-none"
                         >
                           <QrCode className="h-3.5 w-3.5" />
-                          QR Code
+                          QR
                         </button>
 
                         <a
                           href={link.localOnly ? link.original_url : getShortUrl(link.slug)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-800 transition hover:bg-zinc-100"
-                          title="Open link"
+                          aria-label="Open link"
+                          className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 p-2 text-zinc-700 transition hover:bg-zinc-100"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
-                          Open
                         </a>
 
                         <button
@@ -621,14 +570,13 @@ export default function App() {
                           onClick={() => void handleDelete(link)}
                           disabled={isDeleting}
                           aria-label={`Delete ${link.slug}`}
-                          className="ml-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                          className="ml-auto inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-2 text-zinc-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                         >
                           {isDeleting ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
                           ) : (
                             <Trash2 className="h-3.5 w-3.5" />
                           )}
-                          Delete
                         </button>
                       </div>
                     </li>
@@ -638,10 +586,6 @@ export default function App() {
             )}
           </section>
         </main>
-
-        <footer className="pt-8 pb-2 text-center text-xs font-medium text-zinc-400">
-          Powered by <span className="font-semibold text-zinc-700">HematiteLabs</span>
-        </footer>
       </div>
 
       {/* QR Code Modal */}
@@ -657,22 +601,17 @@ export default function App() {
             className="w-full max-w-xs rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <h3
-                  id="qr-modal-title"
-                  className="text-base font-semibold text-zinc-950"
-                >
-                  QR Code
-                </h3>
-                <p className="truncate font-mono text-xs text-zinc-500">
-                  {getDisplayShortUrl(qrLink.slug)}
-                </p>
-              </div>
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <p
+                id="qr-modal-title"
+                className="truncate font-mono text-sm font-semibold text-zinc-950"
+              >
+                {getDisplayShortUrl(qrLink.slug)}
+              </p>
               <button
                 type="button"
                 onClick={() => setQrLink(null)}
-                aria-label="Close QR modal"
+                aria-label="Close"
                 className="rounded-xl p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-900"
               >
                 <X className="h-5 w-5" />
@@ -706,7 +645,7 @@ export default function App() {
                 type="button"
                 onClick={() => void handleCopy(qrLink)}
                 className="flex items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-zinc-800 transition hover:bg-zinc-100"
-                aria-label="Copy short URL"
+                aria-label="Copy"
               >
                 {copiedSlug === qrLink.slug ? (
                   <Check className="h-4 w-4 text-emerald-600" />
@@ -719,7 +658,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Toast Notification */}
+      {/* Toast */}
       {toast && (
         <div
           role="status"
