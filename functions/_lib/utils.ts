@@ -10,7 +10,10 @@ export const RESERVED_SLUGS = new Set([
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
+  'icon-maskable-512.png',
   'apple-touch-icon.png',
+  'sw.js',
+  '_headers',
   '_routes.json',
   '_redirects',
   'index.html',
@@ -19,8 +22,71 @@ export const RESERVED_SLUGS = new Set([
 const SLUG_REGEX = /^[a-z0-9][a-z0-9_-]{1,31}$/;
 const SLUG_ALPHABET = 'abcdefghijkmnopqrstuvwxyz23456789';
 
+const PRIVATE_HOST_REGEX =
+  /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+|0\.0\.0\.0|\[::1?\]|.*\.local|.*\.internal)$/i;
+
+const BLOCKED_BOT_UA_REGEX =
+  /(gptbot|chatgpt-user|oai-searchbot|ccbot|claudebot|anthropic-ai|google-extended|perplexitybot|bytespider|amazonbot|meta-externalagent|applebot-extended|scrapy|httrack|wget)/i;
+
+// Lightweight per-isolate sliding-window rate limiter (complements Cloudflare Edge WAF)
+const rateBuckets = new Map<string, number[]>();
+
+export function checkRateLimit(
+  key: string,
+  maxRequests = 12,
+  windowMs = 60_000
+): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const cutoff = now - windowMs;
+  const timestamps = (rateBuckets.get(key) ?? []).filter((t) => t > cutoff);
+
+  if (timestamps.length >= maxRequests) {
+    const oldest = timestamps[0] ?? now;
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + windowMs - now) / 1000));
+    rateBuckets.set(key, timestamps);
+    return { allowed: false, retryAfterSec };
+  }
+
+  timestamps.push(now);
+  rateBuckets.set(key, timestamps);
+
+  // Prevent unbounded memory growth inside a long-lived isolate
+  if (rateBuckets.size > 5000) {
+    for (const [k, list] of rateBuckets.entries()) {
+      const fresh = list.filter((t) => t > cutoff);
+      if (fresh.length === 0) rateBuckets.delete(k);
+      else rateBuckets.set(k, fresh);
+    }
+  }
+
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+export function isBlockedBot(request: Request): boolean {
+  const ua = request.headers.get('User-Agent') || '';
+  return BLOCKED_BOT_UA_REGEX.test(ua);
+}
+
+export function isSameOriginRequest(request: Request): boolean {
+  const originHeader = request.headers.get('Origin');
+  const secFetchSite = request.headers.get('Sec-Fetch-Site');
+
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+    return false;
+  }
+  if (!originHeader) {
+    return true;
+  }
+  try {
+    const reqOrigin = new URL(request.url).origin;
+    return originHeader === reqOrigin;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Standard JSON response helper with no-store caching for API routes.
+ * Standard JSON response helper with no-store caching and security headers.
  */
 export function jsonResponse(
   data: unknown,
@@ -32,6 +98,8 @@ export function jsonResponse(
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex, nofollow',
       ...extraHeaders,
     },
   });
@@ -72,9 +140,13 @@ export async function sha256Hex(input: string): Promise<string> {
 }
 
 /**
- * Validates and normalizes a destination URL. Accepts http:// and https:// only.
+ * Validates and normalizes a destination URL.
+ * Blocks dangerous schemes, local/private networks, and self-redirect loops.
  */
-export function normalizeDestinationUrl(raw: string): {
+export function normalizeDestinationUrl(
+  raw: string,
+  currentHostname?: string
+): {
   url: string | null;
   error?: string;
 } {
@@ -98,6 +170,15 @@ export function normalizeDestinationUrl(raw: string): {
     }
     if (!parsed.hostname || !parsed.hostname.includes('.')) {
       return { url: null, error: 'Please enter a valid domain URL.' };
+    }
+    if (PRIVATE_HOST_REGEX.test(parsed.hostname)) {
+      return { url: null, error: 'Private or local addresses are not allowed.' };
+    }
+    if (
+      currentHostname &&
+      parsed.hostname.toLowerCase() === currentHostname.toLowerCase()
+    ) {
+      return { url: null, error: 'Cannot shorten a link pointing to this domain.' };
     }
     if (candidate.length > 2048) {
       return { url: null, error: 'URL is too long (max 2048 characters).' };
@@ -123,7 +204,7 @@ export function validateCustomSlug(raw: string): {
     return {
       slug: null,
       error:
-        'Custom slug must be 2–32 characters using lowercase letters, numbers, hyphens, or underscores.',
+        'Slug must be 2–32 characters (lowercase letters, numbers, hyphens, or underscores).',
     };
   }
   if (RESERVED_SLUGS.has(cleaned)) {

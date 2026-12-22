@@ -6,12 +6,37 @@
       name="viewport"
       content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
-    <title>Ec19 Cuts</title>
+    <title>Ec19 Cuts — Fast URL Shortener &amp; QR Code Generator</title>
     <meta
       name="description"
-      content="Shorten links & generate QR codes on your own domain."
+      content="Shorten links and generate crisp PNG QR codes instantly with Ec19 Cuts by HematiteLabs. Fast, private, and no login required."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="author" content="HematiteLabs" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ec.pntr.dev/" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ec19 Cuts" />
+    <meta property="og:title" content="Ec19 Cuts — URL Shortener &amp; QR Code Generator" />
+    <meta
+      property="og:description"
+      content="Shorten links and generate crisp PNG QR codes instantly. Powered by HematiteLabs."
+    />
+    <meta property="og:url" content="https://ec.pntr.dev/" />
+    <meta property="og:image" content="https://ec.pntr.dev/icon-512.png" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ec19 Cuts — URL Shortener &amp; QR Generator" />
+    <meta
+      name="twitter:description"
+      content="Shorten links and generate crisp PNG QR codes instantly. Powered by HematiteLabs."
+    />
+    <meta name="twitter:image" content="https://ec.pntr.dev/icon-512.png" />
+
+    <!-- PWA & Mobile -->
+    <meta name="theme-color" content="#fafafa" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Ec19 Cuts" />
@@ -21,8 +46,30 @@
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Google Rich Results Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Ec19 Cuts",
+        "url": "https://ec.pntr.dev/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "description": "Fast, private URL shortener and QR code generator powered by HematiteLabs.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HematiteLabs"
+        }
+      }
+    </script>
   </head>
-  <body class="bg-white text-zinc-950 antialiased selection:bg-zinc-900 selection:text-white">
+  <body class="bg-[#fafafa] text-zinc-950 antialiased selection:bg-zinc-900 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

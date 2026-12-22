@@ -1,11 +1,15 @@
 import { ensureSchema, getSql, type Env } from '../_lib/db';
 import {
   MAX_LINKS_PER_OWNER,
+  checkRateLimit,
   generateDeleteToken,
   generateSlug,
+  isBlockedBot,
+  isSameOriginRequest,
   jsonResponse,
   normalizeDestinationUrl,
   resolveOwnerId,
+  sha256Hex,
   validateCustomSlug,
 } from '../_lib/utils';
 
@@ -32,12 +36,18 @@ interface CountRow {
   count: string | number;
 }
 
+const MAX_BODY_BYTES = 4096;
+
 /**
  * Never list all links from the database.
  * Only allows querying click count for a single owned link when both
  * ?slug= and ?token= (matching delete_token) are provided.
  */
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  if (isBlockedBot(request)) {
+    return jsonResponse({ error: 'Forbidden.' }, 403);
+  }
+
   const url = new URL(request.url);
   const slug = url.searchParams.get('slug')?.trim().toLowerCase();
   const token = url.searchParams.get('token')?.trim();
@@ -79,10 +89,34 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 /**
  * POST /api/links
- * Creates a shortened link in Neon PostgreSQL while enforcing max 2 links per owner_id.
- * Returns { fallback: true } with status 503 if DATABASE_URL is missing.
+ * Creates a shortened link in Neon PostgreSQL while enforcing max 2 links per owner_id,
+ * same-origin protection, payload size limit, bot blocking, and rate limiting.
  */
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  if (isBlockedBot(request)) {
+    return jsonResponse({ error: 'Forbidden.' }, 403);
+  }
+
+  if (!isSameOriginRequest(request)) {
+    return jsonResponse({ error: 'Cross-origin requests are not allowed.' }, 403);
+  }
+
+  const contentLength = Number(request.headers.get('Content-Length') || 0);
+  if (contentLength > MAX_BODY_BYTES) {
+    return jsonResponse({ error: 'Request payload too large.' }, 413);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown-client';
+  const rateKey = `post:${await sha256Hex(ip)}`;
+  const rate = checkRateLimit(rateKey, 12, 60_000);
+  if (!rate.allowed) {
+    return jsonResponse(
+      { error: 'Too many requests. Please wait a minute and try again.' },
+      429,
+      { 'Retry-After': String(rate.retryAfterSec) }
+    );
+  }
+
   const sql = getSql(env);
   if (!sql) {
     return jsonResponse(
@@ -93,13 +127,21 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   let body: CreateLinkBody;
   try {
-    body = (await request.json()) as CreateLinkBody;
+    const rawText = await request.text();
+    if (rawText.length > MAX_BODY_BYTES) {
+      return jsonResponse({ error: 'Request payload too large.' }, 413);
+    }
+    body = JSON.parse(rawText) as CreateLinkBody;
   } catch {
     return jsonResponse({ error: 'Invalid JSON payload.' }, 400);
   }
 
+  const currentHostname = new URL(request.url).hostname;
   const rawUrl = typeof body.url === 'string' ? body.url : '';
-  const { url: originalUrl, error: urlError } = normalizeDestinationUrl(rawUrl);
+  const { url: originalUrl, error: urlError } = normalizeDestinationUrl(
+    rawUrl,
+    currentHostname
+  );
   if (!originalUrl) {
     return jsonResponse({ error: urlError || 'Invalid URL.' }, 400);
   }
@@ -125,8 +167,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     if (activeCount >= MAX_LINKS_PER_OWNER) {
       return jsonResponse(
         {
-          error:
-            'Limit reached (2/2 links). Delete one link to create a new one.',
+          error: 'Limit reached (2/2). Delete a link to add another.',
           limitReached: true,
         },
         403
@@ -155,7 +196,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       `) as LinkRow[];
       inserted = rows[0] ?? null;
     } else {
-      // Retry up to 5 times in the rare event of a random slug collision
       for (let attempt = 0; attempt < 5; attempt++) {
         const candidateSlug = generateSlug(6);
         try {
@@ -221,10 +261,28 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
 /**
  * DELETE /api/links
- * Requires matching slug and delete_token.
- * Returns { fallback: true } with status 503 if DATABASE_URL is missing.
+ * Requires matching slug, delete_token, same-origin check, and rate limiting.
  */
 export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
+  if (isBlockedBot(request)) {
+    return jsonResponse({ error: 'Forbidden.' }, 403);
+  }
+
+  if (!isSameOriginRequest(request)) {
+    return jsonResponse({ error: 'Cross-origin requests are not allowed.' }, 403);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown-client';
+  const rateKey = `delete:${await sha256Hex(ip)}`;
+  const rate = checkRateLimit(rateKey, 20, 60_000);
+  if (!rate.allowed) {
+    return jsonResponse(
+      { error: 'Too many requests. Please wait a minute and try again.' },
+      429,
+      { 'Retry-After': String(rate.retryAfterSec) }
+    );
+  }
+
   const sql = getSql(env);
   if (!sql) {
     return jsonResponse(
@@ -233,19 +291,19 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
     );
   }
 
-  let slug = '';
-  let deleteToken = '';
-
   const reqUrl = new URL(request.url);
-  slug = reqUrl.searchParams.get('slug')?.trim().toLowerCase() || '';
-  deleteToken = reqUrl.searchParams.get('delete_token')?.trim() || '';
+  let slug = reqUrl.searchParams.get('slug')?.trim().toLowerCase() || '';
+  let deleteToken = reqUrl.searchParams.get('delete_token')?.trim() || '';
 
   if (!slug || !deleteToken) {
     try {
-      const body = (await request.json()) as DeleteLinkBody;
-      if (typeof body.slug === 'string') slug = body.slug.trim().toLowerCase();
-      if (typeof body.delete_token === 'string') {
-        deleteToken = body.delete_token.trim();
+      const rawText = await request.text();
+      if (rawText.length <= MAX_BODY_BYTES) {
+        const body = JSON.parse(rawText) as DeleteLinkBody;
+        if (typeof body.slug === 'string') slug = body.slug.trim().toLowerCase();
+        if (typeof body.delete_token === 'string') {
+          deleteToken = body.delete_token.trim();
+        }
       }
     } catch {
       // Body optional if passed via query params
