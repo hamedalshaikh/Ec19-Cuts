@@ -353,12 +353,12 @@ export default function App() {
   };
 
   return (
-    <div className="app-scroll-lock bg-white text-zinc-950">
-      <div className="mx-auto flex min-h-full w-full max-w-lg flex-col justify-start px-4 py-10 sm:py-14">
+    <div className="app-scroll-lock bg-[#fafafa] text-zinc-950">
+      <div className="mx-auto flex min-h-full w-full max-w-[460px] flex-col px-5 py-12 sm:py-16">
         <main className="w-full">
-          {/* Ultra-Minimal Header */}
-          <header className="mb-8 text-center">
-            <div className="mx-auto mb-3.5 h-16 w-16 overflow-hidden rounded-[18px] shadow-[0_6px_22px_rgba(0,0,0,0.08)]">
+          {/* Refined Minimal Header */}
+          <header className="mb-10 text-center">
+            <div className="mx-auto mb-5 h-[72px] w-[72px] overflow-hidden rounded-[20px] shadow-[0_8px_28px_rgba(0,0,0,0.09)]">
               <img
                 src="/icon-192.png"
                 alt="Ec19 Cuts"
@@ -366,15 +366,18 @@ export default function App() {
                 draggable={false}
               />
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-zinc-950">
+
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-zinc-950">
               Ec19 Cuts
             </h1>
-            <p className="mt-1 text-xs font-medium text-zinc-500">
+
+            <p className="mt-2 text-[13px] font-normal tracking-[0.01em] text-zinc-500">
               Powered by{' '}
               <span className="font-semibold text-zinc-900">HematiteLabs</span>
             </p>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 select-none">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700">
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2 select-none">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
                   <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
@@ -384,7 +387,7 @@ export default function App() {
                 Google
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#F38020" d="M16.51 16.43c.16-.54.1-.98-.14-1.3-.23-.31-.62-.49-1.1-.51l-8.9-.12a.15.15 0 0 1-.12-.07.17.17 0 0 1-.02-.14.22.22 0 0 1 .2-.15l8.98-.12c1.06-.05 2.2-.91 2.6-1.95l.51-1.34a.42.42 0 0 0 .02-.22A5.86 5.86 0 0 0 7.05 9.15a2.62 2.62 0 0 0-1.85-.51 2.67 2.67 0 0 0-2.4 2.13c-.03.16-.04.33-.04.5A3.75 3.75 0 0 0 0 14.92a3.7 3.7 0 0 0 .04.56.18.18 0 0 0 .18.16h15.9a.22.22 0 0 0 .2-.15l.19-.66z"/>
                   <path fill="#FAAD3F" d="M19.37 11.42c-.08 0-.16 0-.24.01a.15.15 0 0 0-.13.1l-.35 1.2c-.16.54-.1.98.14 1.3.23.31.62.49 1.1.51l1.9.12a.15.15 0 0 1 .12.07.17.17 0 0 1 .02.14.22.22 0 0 1-.2.15l-1.98.12c-1.06.05-2.2.91-2.6 1.95l-.14.37a.11.11 0 0 0 .1.15h6.55a.18.18 0 0 0 .18-.13 4.35 4.35 0 0 0-4.47-5.06z"/>
@@ -392,7 +395,7 @@ export default function App() {
                 Cloudflare
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="neon-frame-grad" x1="2" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
@@ -418,7 +421,7 @@ export default function App() {
                 Neon
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white px-3 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#141414" d="M5.5 3.2 19.2 11a.9.9 0 0 1-.1 1.6l-6.1 2.2-2.2 6.1a.9.9 0 0 1-1.6.1L4.2 4.3a.9.9 0 0 1 1.3-1.1z"/>
                   <circle cx="17.5" cy="17.5" r="2.5" fill="#141414"/>
@@ -426,8 +429,9 @@ export default function App() {
                 Pntr.Dev
               </span>
             </div>
+
             {fallbackMode && (
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-amber-200/80 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
                 <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
                 Local mode
               </div>
@@ -438,7 +442,7 @@ export default function App() {
           {notFoundSlug && (
             <div
               role="alert"
-              className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900"
+              className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-200/80 bg-amber-50 px-4 py-3 text-sm text-amber-900"
             >
               <span className="truncate font-mono font-medium">
                 {hostname}/{notFoundSlug} not found
@@ -447,18 +451,18 @@ export default function App() {
                 type="button"
                 onClick={() => setNotFoundSlug(null)}
                 aria-label="Dismiss"
-                className="rounded-md p-0.5 text-amber-700 transition hover:bg-amber-100"
+                className="rounded-lg p-1 text-amber-700 transition hover:bg-amber-100"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
           )}
 
-          {/* Clean Shortener Card */}
-          <section className="rounded-3xl border border-zinc-200/90 bg-white p-4 shadow-[0_2px_18px_rgba(0,0,0,0.04)] sm:p-5">
-            <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+          {/* Elevated Shortener Card */}
+          <section className="rounded-[28px] border border-zinc-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.025),0_14px_38px_rgba(0,0,0,0.045)] sm:p-6">
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div className="relative flex items-center">
-                <Link2 className="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-400" />
+                <Link2 className="pointer-events-none absolute left-4 h-4 w-4 text-zinc-400" />
                 <input
                   id="destination-url"
                   type="url"
@@ -474,12 +478,12 @@ export default function App() {
                     if (error) setError(null);
                   }}
                   disabled={isSubmitting || isLimitReached}
-                  className="w-full rounded-2xl border border-zinc-200 bg-zinc-50/80 py-3 pl-10 pr-3.5 text-base text-zinc-950 placeholder-zinc-400 outline-none transition focus:border-zinc-900 focus:bg-white focus:ring-2 focus:ring-zinc-900/10 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-2xl border border-transparent bg-[#f4f4f6] py-3.5 pl-11 pr-4 text-base text-zinc-950 placeholder-zinc-400 outline-none transition focus:border-zinc-300 focus:bg-white focus:ring-4 focus:ring-zinc-900/[0.04] disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
-              <div className="flex items-stretch overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/80 transition focus-within:border-zinc-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-zinc-900/10">
-                <span className="flex shrink-0 items-center border-r border-zinc-200 bg-zinc-100/80 px-3 font-mono text-sm text-zinc-600">
+              <div className="flex items-stretch overflow-hidden rounded-2xl border border-transparent bg-[#f4f4f6] transition focus-within:border-zinc-300 focus-within:bg-white focus-within:ring-4 focus-within:ring-zinc-900/[0.04]">
+                <span className="flex shrink-0 items-center border-r border-zinc-200/80 bg-zinc-200/45 px-3.5 font-mono text-[13px] text-zinc-600">
                   {hostname}/
                 </span>
                 <input
@@ -497,14 +501,14 @@ export default function App() {
                     if (error) setError(null);
                   }}
                   disabled={isSubmitting || isLimitReached}
-                  className="min-w-0 flex-1 bg-transparent px-3 py-3 font-mono text-base text-zinc-950 placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-w-0 flex-1 bg-transparent px-3.5 py-3.5 font-mono text-base text-zinc-950 placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
               {error && (
                 <div
                   role="alert"
-                  className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2 text-sm text-red-700"
+                  className="flex items-center gap-2.5 rounded-2xl border border-red-200/80 bg-red-50 px-4 py-3 text-sm text-red-700"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
                   <span>{error}</span>
@@ -512,7 +516,7 @@ export default function App() {
               )}
 
               {isLimitReached && (
-                <p className="text-center text-xs font-medium text-zinc-600">
+                <p className="pt-0.5 text-center text-xs font-medium tracking-[0.01em] text-zinc-500">
                   {LIMIT_MESSAGE}
                 </p>
               )}
@@ -520,7 +524,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={isSubmitting || isLimitReached}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#141414] px-4 py-3 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(0,0,0,0.14)] transition hover:bg-zinc-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
+                className="mt-1 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#141414] px-5 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white shadow-[0_8px_20px_rgba(0,0,0,0.12)] transition hover:bg-zinc-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
               >
                 {isSubmitting ? (
                   <>
@@ -537,58 +541,61 @@ export default function App() {
             </form>
           </section>
 
-          {/* My Links Feed */}
-          <section className="mt-7">
-            <div className="mb-3 px-1">
-              <h2 className="text-sm font-semibold text-zinc-900">
+          {/* Airy My Links Section */}
+          <section className="mt-10">
+            <div className="mb-4 px-1.5">
+              <h2 className="text-[13px] font-semibold tracking-[0.01em] text-zinc-800">
                 My Links ({links.length}/{MAX_LINKS})
               </h2>
             </div>
 
             {links.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-zinc-200 bg-zinc-50/60 px-6 py-7 text-center">
-                <QrCode className="mx-auto mb-2 h-6 w-6 text-zinc-300" />
-                <p className="text-sm font-medium text-zinc-500">No links yet</p>
+              <div className="rounded-[24px] border border-dashed border-zinc-200/90 bg-white/60 px-6 py-9 text-center">
+                <QrCode className="mx-auto mb-2.5 h-6 w-6 text-zinc-300" />
+                <p className="text-[13px] font-medium text-zinc-400">
+                  No links yet
+                </p>
               </div>
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-3.5">
                 {links.map((link) => {
                   const isCopied = copiedSlug === link.slug;
                   const isDeleting = deletingSlug === link.slug;
                   return (
                     <li
                       key={link.slug}
-                      className="rounded-2xl border border-zinc-200/90 bg-white p-4 shadow-[0_1px_8px_rgba(0,0,0,0.03)]"
+                      className="rounded-[24px] border border-zinc-200/70 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02),0_10px_28px_rgba(0,0,0,0.035)] transition hover:border-zinc-300/80"
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center justify-between gap-3">
                         <a
                           href={getShortUrl(link.slug)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="truncate font-mono text-base font-bold text-zinc-950 hover:text-zinc-700"
+                          className="truncate font-mono text-[15px] font-semibold tracking-[-0.01em] text-zinc-950 transition hover:text-zinc-600"
                         >
                           {getDisplayShortUrl(link.slug)}
                         </a>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-700">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-zinc-200/80 bg-[#f4f4f6] px-2.5 py-1 text-xs font-medium text-zinc-700">
                           <MousePointerClick className="h-3 w-3 text-zinc-500" />
                           {link.clicks}
                         </span>
                       </div>
+
                       <p
-                        className="mt-1 truncate text-xs text-zinc-500"
+                        className="mt-1.5 truncate text-[12px] leading-relaxed text-zinc-500"
                         title={link.original_url}
                       >
                         {link.original_url}
                       </p>
 
-                      <div className="mt-3 flex items-center gap-2 border-t border-zinc-100 pt-3">
+                      <div className="mt-4 flex items-center gap-2 border-t border-zinc-100 pt-3.5">
                         <button
                           type="button"
                           onClick={() => void handleCopy(link)}
-                          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition sm:flex-none ${
+                          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition sm:flex-none ${
                             isCopied
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                              : 'border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100'
+                              : 'border-zinc-200/80 bg-[#f4f4f6] text-zinc-800 hover:bg-zinc-200/60'
                           }`}
                         >
                           {isCopied ? (
@@ -602,7 +609,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setQrLink(link)}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-medium text-zinc-800 transition hover:bg-zinc-100 sm:flex-none"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/80 bg-[#f4f4f6] px-3.5 py-2.5 text-xs font-medium text-zinc-800 transition hover:bg-zinc-200/60 sm:flex-none"
                         >
                           <QrCode className="h-3.5 w-3.5" />
                           QR
@@ -613,7 +620,7 @@ export default function App() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Open link"
-                          className="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 p-2 text-zinc-700 transition hover:bg-zinc-100"
+                          className="inline-flex items-center justify-center rounded-xl border border-zinc-200/80 bg-[#f4f4f6] p-2.5 text-zinc-700 transition hover:bg-zinc-200/60"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -623,7 +630,7 @@ export default function App() {
                           onClick={() => void handleDelete(link)}
                           disabled={isDeleting}
                           aria-label={`Delete ${link.slug}`}
-                          className="ml-auto inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-2 text-zinc-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                          className="ml-auto inline-flex items-center justify-center rounded-xl border border-zinc-200/80 bg-white p-2.5 text-zinc-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                         >
                           {isDeleting ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -641,20 +648,20 @@ export default function App() {
         </main>
       </div>
 
-      {/* QR Code Modal */}
+      {/* Refined QR Code Modal */}
       {qrLink && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-5 backdrop-blur-md"
           onClick={() => setQrLink(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="qr-modal-title"
         >
           <div
-            className="w-full max-w-xs rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl"
+            className="w-full max-w-[320px] rounded-[28px] border border-zinc-200/80 bg-white p-6 shadow-[0_24px_60px_rgba(0,0,0,0.16)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-4 flex items-center justify-between gap-2">
+            <div className="mb-5 flex items-center justify-between gap-3">
               <p
                 id="qr-modal-title"
                 className="truncate font-mono text-sm font-semibold text-zinc-950"
@@ -665,7 +672,7 @@ export default function App() {
                 type="button"
                 onClick={() => setQrLink(null)}
                 aria-label="Close"
-                className="rounded-xl p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-900"
+                className="rounded-xl p-1.5 text-zinc-400 transition hover:bg-[#f4f4f6] hover:text-zinc-900"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -673,11 +680,11 @@ export default function App() {
 
             <div
               ref={qrWrapperRef}
-              className="mx-auto flex items-center justify-center rounded-2xl border border-zinc-100 bg-white p-4"
+              className="mx-auto flex items-center justify-center rounded-2xl border border-zinc-100 bg-white p-5 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.02)]"
             >
               <QRCodeCanvas
                 value={qrLink.localOnly ? qrLink.original_url : getShortUrl(qrLink.slug)}
-                size={216}
+                size={212}
                 level="H"
                 includeMargin={false}
                 bgColor="#ffffff"
@@ -685,11 +692,11 @@ export default function App() {
               />
             </div>
 
-            <div className="mt-4 flex gap-2">
+            <div className="mt-5 flex gap-2.5">
               <button
                 type="button"
                 onClick={handleDownloadQr}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#141414] px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#141414] px-4 py-3 text-sm font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,0.12)] transition hover:bg-zinc-800"
               >
                 <Download className="h-4 w-4" />
                 Download PNG
@@ -697,7 +704,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => void handleCopy(qrLink)}
-                className="flex items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 px-3 py-2.5 text-zinc-800 transition hover:bg-zinc-100"
+                className="flex items-center justify-center rounded-2xl border border-zinc-200/80 bg-[#f4f4f6] px-3.5 py-3 text-zinc-800 transition hover:bg-zinc-200/60"
                 aria-label="Copy"
               >
                 {copiedSlug === qrLink.slug ? (
@@ -711,12 +718,12 @@ export default function App() {
         </div>
       )}
 
-      {/* Toast */}
+      {/* Subtle Toast */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#141414] px-4 py-2 text-xs font-medium text-white shadow-lg"
+          className="fixed bottom-7 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#141414] px-5 py-2.5 text-xs font-medium tracking-[0.01em] text-white shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
         >
           {toast}
         </div>
