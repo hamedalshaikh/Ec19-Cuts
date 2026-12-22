@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    overscroll-behavior: none;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    touch-action: manipulation;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  input {
+    font-size: 16px;
+  }
+}
+
+/* Subtle Electric Indigo radial backdrop glow */
+.indigo-glow-bg {
+  background-image:
+    radial-gradient(600px circle at 50% -80px, rgba(99, 102, 241, 0.14), transparent 70%),
+    radial-gradient(400px circle at 85% 20%, rgba(79, 70, 229, 0.06), transparent 65%);
+}
