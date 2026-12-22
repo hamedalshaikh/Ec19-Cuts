@@ -373,6 +373,16 @@ export default function App() {
               Powered by{' '}
               <span className="font-semibold text-zinc-900">HematiteLabs</span>
             </p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 select-none">
+              {['Google', 'Cloudflare', 'Neon', 'Pntr.Dev'].map((name) => (
+                <span
+                  key={name}
+                  className="rounded-full border border-zinc-200/80 bg-zinc-50 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
             {fallbackMode && (
               <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
                 <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
