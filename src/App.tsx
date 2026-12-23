@@ -388,9 +388,6 @@ export default function App() {
               </h1>
             </div>
 
-            <p className="mt-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-zinc-400 select-none">
-              HematiteLabs
-            </p>
 
             {/* Clean Floating Brand Pills */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2 select-none">
@@ -569,6 +566,11 @@ export default function App() {
                   </>
                 )}
               </button>
+
+              <p className="pt-1 text-center text-[12px] font-medium text-zinc-500 select-none">
+                Powered by{' '}
+                <span className="font-semibold text-zinc-950">HematiteLabs</span>
+              </p>
             </form>
           </section>
 
