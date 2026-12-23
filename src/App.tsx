@@ -354,14 +354,14 @@ export default function App() {
 
   return (
     <div className="app-scroll-lock ambient-canvas text-zinc-950">
-      <div className="mx-auto flex min-h-full w-full max-w-[468px] flex-col px-5 py-14 sm:py-16">
+      <div className="mx-auto flex min-h-full w-full max-w-[476px] flex-col px-5 py-16 sm:py-20">
         <main className="w-full">
           {/* Signature Horizontal Brand Lockup */}
-          <header className="mb-10 flex flex-col items-center text-center">
+          <header className="mb-12 flex flex-col items-center text-center">
             <div className="inline-flex items-center justify-center gap-3.5 select-none">
               <svg
                 viewBox="0 0 64 64"
-                className="h-[46px] w-[46px] shrink-0 rounded-[13px] shadow-[0_8px_22px_-6px_rgba(0,0,0,0.32)]"
+                className="h-[46px] w-[46px] shrink-0 rounded-[13px] shadow-[0_6px_18px_-6px_rgba(0,0,0,0.2)]"
                 aria-hidden="true"
               >
                 <rect width="64" height="64" fill="#0f0f10" />
@@ -390,8 +390,8 @@ export default function App() {
 
 
             {/* Clean Floating Brand Pills */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 select-none">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.035)]">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 select-none">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
                   <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
@@ -401,7 +401,7 @@ export default function App() {
                 Google
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.035)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#F38020" d="M16.51 16.43c.16-.54.1-.98-.14-1.3-.23-.31-.62-.49-1.1-.51l-8.9-.12a.15.15 0 0 1-.12-.07.17.17 0 0 1-.02-.14.22.22 0 0 1 .2-.15l8.98-.12c1.06-.05 2.2-.91 2.6-1.95l.51-1.34a.42.42 0 0 0 .02-.22A5.86 5.86 0 0 0 7.05 9.15a2.62 2.62 0 0 0-1.85-.51 2.67 2.67 0 0 0-2.4 2.13c-.03.16-.04.33-.04.5A3.75 3.75 0 0 0 0 14.92a3.7 3.7 0 0 0 .04.56.18.18 0 0 0 .18.16h15.9a.22.22 0 0 0 .2-.15l.19-.66z"/>
                   <path fill="#FAAD3F" d="M19.37 11.42c-.08 0-.16 0-.24.01a.15.15 0 0 0-.13.1l-.35 1.2c-.16.54-.1.98.14 1.3.23.31.62.49 1.1.51l1.9.12a.15.15 0 0 1 .12.07.17.17 0 0 1 .02.14.22.22 0 0 1-.2.15l-1.98.12c-1.06.05-2.2.91-2.6 1.95l-.14.37a.11.11 0 0 0 .1.15h6.55a.18.18 0 0 0 .18-.13 4.35 4.35 0 0 0-4.47-5.06z"/>
@@ -409,7 +409,7 @@ export default function App() {
                 Cloudflare
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.035)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <defs>
                     <linearGradient id="neon-frame-grad" x1="2" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
@@ -435,7 +435,7 @@ export default function App() {
                 Neon
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.035)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#141414" d="M5.5 3.2 19.2 11a.9.9 0 0 1-.1 1.6l-6.1 2.2-2.2 6.1a.9.9 0 0 1-1.6.1L4.2 4.3a.9.9 0 0 1 1.3-1.1z"/>
                   <circle cx="17.5" cy="17.5" r="2.5" fill="#141414"/>
@@ -443,14 +443,14 @@ export default function App() {
                 Pntr.Dev
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.035)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                 <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
                 </svg>
                 GitHub
               </span>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.035)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.04] bg-white/90 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.01em] text-zinc-600 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
                 <svg className="-mt-[1px] h-[14px] w-[14px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#000000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
                 </svg>
@@ -487,8 +487,8 @@ export default function App() {
           )}
 
           {/* Architectural White Shortener Card */}
-          <section className="rounded-[30px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_1px_rgba(0,0,0,0.02),0_10px_28px_-6px_rgba(0,0,0,0.045),0_26px_52px_-18px_rgba(0,0,0,0.055)] sm:p-6">
-            <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+          <section className="rounded-[32px] border border-black/[0.035] bg-white p-6 shadow-[0_2px_10px_rgba(0,0,0,0.02),0_18px_44px_-16px_rgba(0,0,0,0.045)] sm:p-7">
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div className="relative flex items-center">
                 <Link2 className="pointer-events-none absolute left-4 h-4 w-4 text-zinc-400" />
                 <input
@@ -506,11 +506,11 @@ export default function App() {
                     if (error) setError(null);
                   }}
                   disabled={isSubmitting || isLimitReached}
-                  className="w-full rounded-2xl border border-transparent bg-[#f4f4f6] py-3.5 pl-11 pr-4 text-base text-zinc-950 placeholder-zinc-400 outline-none transition duration-150 focus:border-zinc-900/20 focus:bg-white focus:ring-4 focus:ring-zinc-900/[0.045] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-[18px] border border-transparent bg-[#f4f4f6] py-4 pl-11 pr-4 text-base text-zinc-900 placeholder-zinc-400 outline-none transition duration-200 focus:border-zinc-300/80 focus:bg-white focus:ring-4 focus:ring-zinc-900/[0.03] disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
-              <div className="flex items-stretch overflow-hidden rounded-2xl border border-transparent bg-[#f4f4f6] transition duration-150 focus-within:border-zinc-900/20 focus-within:bg-white focus-within:ring-4 focus-within:ring-zinc-900/[0.045]">
+              <div className="flex items-stretch overflow-hidden rounded-[18px] border border-transparent bg-[#f4f4f6] transition duration-200 focus-within:border-zinc-300/80 focus-within:bg-white focus-within:ring-4 focus-within:ring-zinc-900/[0.03]">
                 <span className="flex shrink-0 items-center border-r border-black/[0.06] bg-black/[0.025] px-3.5 font-mono text-[13px] font-medium text-zinc-500">
                   {hostname}/
                 </span>
@@ -529,7 +529,7 @@ export default function App() {
                     if (error) setError(null);
                   }}
                   disabled={isSubmitting || isLimitReached}
-                  className="min-w-0 flex-1 bg-transparent px-3.5 py-3.5 font-mono text-base text-zinc-950 placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-w-0 flex-1 bg-transparent px-3.5 py-4 font-mono text-base text-zinc-900 placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
@@ -552,7 +552,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={isSubmitting || isLimitReached}
-                className="mt-1 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-[#1f1f22] to-[#0c0c0e] px-5 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_8px_20px_-6px_rgba(0,0,0,0.34)] transition duration-150 hover:from-[#27272b] hover:to-[#121215] active:scale-[0.985] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:bg-none disabled:text-zinc-500 disabled:shadow-none"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-[18px] bg-[#18181b] px-5 py-4 text-[14px] font-semibold tracking-[0.01em] text-white shadow-[0_6px_16px_-6px_rgba(0,0,0,0.22)] transition duration-200 hover:bg-zinc-800 active:scale-[0.985] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500 disabled:shadow-none"
               >
                 {isSubmitting ? (
                   <>
@@ -567,7 +567,7 @@ export default function App() {
                 )}
               </button>
 
-              <p className="pt-1 text-center text-[12px] font-medium text-zinc-500 select-none">
+              <p className="pt-2.5 text-center text-[12px] font-medium text-zinc-400 select-none">
                 Powered by{' '}
                 <span className="font-semibold text-zinc-950">HematiteLabs</span>
               </p>
@@ -575,8 +575,8 @@ export default function App() {
           </section>
 
           {/* Elevated My Links Section */}
-          <section className="mt-10">
-            <div className="mb-4 flex items-center justify-between px-1.5">
+          <section className="mt-12">
+            <div className="mb-4 flex items-center justify-between px-2">
               <h2 className="text-[13px] font-semibold tracking-[0.01em] text-zinc-900">
                 My Links
               </h2>
@@ -586,7 +586,7 @@ export default function App() {
             </div>
 
             {links.length === 0 ? (
-              <div className="rounded-[26px] border border-dashed border-zinc-200 bg-white/70 px-6 py-10 text-center shadow-[inset_0_1px_2px_rgba(0,0,0,0.015)]">
+              <div className="rounded-[28px] border border-dashed border-zinc-300/70 bg-white/60 px-6 py-12 text-center">
                 <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f4f4f6]">
                   <QrCode className="h-5 w-5 text-zinc-400" />
                 </div>
@@ -595,14 +595,14 @@ export default function App() {
                 </p>
               </div>
             ) : (
-              <ul className="space-y-3.5">
+              <ul className="space-y-4">
                 {links.map((link) => {
                   const isCopied = copiedSlug === link.slug;
                   const isDeleting = deletingSlug === link.slug;
                   return (
                     <li
                       key={link.slug}
-                      className="rounded-[26px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.02),0_12px_30px_-10px_rgba(0,0,0,0.045)] transition duration-150 hover:border-black/[0.1]"
+                      className="rounded-[28px] border border-black/[0.035] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.015),0_12px_28px_-12px_rgba(0,0,0,0.04)] transition duration-200 hover:border-black/[0.07]"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <a
@@ -626,7 +626,7 @@ export default function App() {
                         {link.original_url}
                       </p>
 
-                      <div className="mt-4 flex items-center gap-2 border-t border-zinc-100 pt-3.5">
+                      <div className="mt-4.5 flex items-center gap-2 border-t border-zinc-100/90 pt-4">
                         <button
                           type="button"
                           onClick={() => void handleCopy(link)}
