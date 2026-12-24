@@ -16,8 +16,8 @@
     max-height: 100dvh;
     overflow: hidden;
     overscroll-behavior: none;
-    background-color: #f5f7ff;
-    color: #0f172a;
+    background-color: #f6f6f7;
+    color: #111113;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
@@ -64,5 +64,5 @@
 
 /* Uniform solid background across entire viewport and edges */
 .ambient-canvas {
-  background-color: #f5f7ff;
+  background-color: #f6f6f7;
 }

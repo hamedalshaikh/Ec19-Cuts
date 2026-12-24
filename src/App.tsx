@@ -353,120 +353,43 @@ export default function App() {
   };
 
   return (
-    <div className="app-scroll-lock ambient-canvas text-slate-900">
-      <div className="mx-auto flex min-h-full w-full max-w-[476px] flex-col px-5 py-12 sm:py-16">
-        <main className="w-full">
-          {/* Vibrant Brand Header Lockup */}
-          <header className="mb-10 flex flex-col items-center text-center">
-            <div className="inline-flex items-center justify-center gap-3.5 select-none">
+    <div className="app-scroll-lock ambient-canvas text-[#111113]">
+      <div className="mx-auto flex min-h-full w-full max-w-[420px] flex-col px-4 py-8 sm:py-12">
+        <main className="w-full space-y-5">
+          {/* Aligned Compact Header */}
+          <header className="flex flex-col items-center gap-3 pb-1 text-center">
+            <div className="inline-flex items-center gap-2.5 select-none">
               <svg
                 viewBox="0 0 64 64"
-                className="h-[48px] w-[48px] shrink-0 rounded-[14px] shadow-[0_10px_24px_-8px_rgba(79,70,229,0.45)]"
+                className="h-9 w-9 shrink-0 rounded-[10px]"
                 aria-hidden="true"
               >
-                <defs>
-                  <linearGradient id="ec19-icon-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#1e1b4b" />
-                    <stop offset="100%" stopColor="#0f172a" />
-                  </linearGradient>
-                </defs>
-                <rect width="64" height="64" fill="url(#ec19-icon-bg)" />
+                <rect width="64" height="64" fill="#111113" />
                 <circle cx="30" cy="32.5" r="15.5" stroke="#ffffff" strokeWidth="5.4" fill="none" />
-                <path d="M30 18.6 A13.9 13.9 0 0 1 43.9 32.5 L30 32.5 Z" fill="#e0e7ff" />
+                <path d="M30 18.6 A13.9 13.9 0 0 1 43.9 32.5 L30 32.5 Z" fill="#f3f3f5" />
                 <path
                   d="M33.6 29.4 V26.6 A2.7 2.7 0 0 1 39 26.6 V29.4"
-                  stroke="#1e1b4b"
+                  stroke="#111113"
                   strokeWidth="2.1"
                   strokeLinecap="round"
                   fill="none"
                 />
-                <circle cx="42.8" cy="20.6" r="4.4" fill="#c7d2fe" />
-                <circle cx="44" cy="44" r="9.2" fill="#0f172a" />
+                <circle cx="42.8" cy="20.6" r="4.4" fill="#e5e5e8" />
+                <circle cx="44" cy="44" r="9.2" fill="#111113" />
                 <line x1="40.6" y1="46.4" x2="50.4" y2="40.2" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
                 <line x1="40.6" y1="41.6" x2="50.4" y2="47.8" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-                <circle cx="39.4" cy="41" r="2.5" fill="#0f172a" stroke="#ffffff" strokeWidth="2" />
-                <circle cx="39.4" cy="47" r="2.5" fill="#0f172a" stroke="#ffffff" strokeWidth="2" />
+                <circle cx="39.4" cy="41" r="2.5" fill="#111113" stroke="#ffffff" strokeWidth="2" />
+                <circle cx="39.4" cy="47" r="2.5" fill="#111113" stroke="#ffffff" strokeWidth="2" />
               </svg>
 
-              <h1 className="text-[32px] leading-none tracking-[-0.035em] sm:text-[35px]">
-                <span className="font-bold text-slate-950">Ec19</span>{' '}
-                <span className="bg-gradient-to-r from-indigo-600 to-violet-500 bg-clip-text font-semibold text-transparent">
-                  Cuts
-                </span>
+              <h1 className="text-[26px] leading-none tracking-[-0.03em]">
+                <span className="font-bold text-[#111113]">Ec19</span>{' '}
+                <span className="font-semibold text-[#6e6e73]">Cuts</span>
               </h1>
             </div>
 
-            {/* Crisp Floating Brand Pills */}
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2 select-none">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.04)]">
-                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                </svg>
-                Google
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.04)]">
-                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#F38020" d="M16.51 16.43c.16-.54.1-.98-.14-1.3-.23-.31-.62-.49-1.1-.51l-8.9-.12a.15.15 0 0 1-.12-.07.17.17 0 0 1-.02-.14.22.22 0 0 1 .2-.15l8.98-.12c1.06-.05 2.2-.91 2.6-1.95l.51-1.34a.42.42 0 0 0 .02-.22A5.86 5.86 0 0 0 7.05 9.15a2.62 2.62 0 0 0-1.85-.51 2.67 2.67 0 0 0-2.4 2.13c-.03.16-.04.33-.04.5A3.75 3.75 0 0 0 0 14.92a3.7 3.7 0 0 0 .04.56.18.18 0 0 0 .18.16h15.9a.22.22 0 0 0 .2-.15l.19-.66z"/>
-                  <path fill="#FAAD3F" d="M19.37 11.42c-.08 0-.16 0-.24.01a.15.15 0 0 0-.13.1l-.35 1.2c-.16.54-.1.98.14 1.3.23.31.62.49 1.1.51l1.9.12a.15.15 0 0 1 .12.07.17.17 0 0 1 .02.14.22.22 0 0 1-.2.15l-1.98.12c-1.06.05-2.2.91-2.6 1.95l-.14.37a.11.11 0 0 0 .1.15h6.55a.18.18 0 0 0 .18-.13 4.35 4.35 0 0 0-4.47-5.06z"/>
-                </svg>
-                Cloudflare
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.04)]">
-                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="neon-frame-grad" x1="2" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#00E5FF"/>
-                      <stop offset="100%" stopColor="#34E89E"/>
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M18.4 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h6.6"
-                    stroke="url(#neon-frame-grad)"
-                    strokeWidth="3.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M12.6 20.5v-9.4a1.1 1.1 0 0 1 1.95-.68l4.2 5.45a1.1 1.1 0 0 0 1.95-.68V6A2.5 2.5 0 0 0 18.2 3.5"
-                    stroke="#61F94E"
-                    strokeWidth="3.1"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                Neon
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.04)]">
-                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#4f46e5" d="M5.5 3.2 19.2 11a.9.9 0 0 1-.1 1.6l-6.1 2.2-2.2 6.1a.9.9 0 0 1-1.6.1L4.2 4.3a.9.9 0 0 1 1.3-1.1z"/>
-                  <circle cx="17.5" cy="17.5" r="2.5" fill="#7c3aed"/>
-                </svg>
-                Pntr.Dev
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.04)]">
-                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-                </svg>
-                GitHub
-              </span>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-[0_2px_6px_rgba(15,23,42,0.04)]">
-                <svg className="-mt-[1px] h-[14px] w-[14px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#0f172a" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
-                </svg>
-                Apple
-              </span>
-            </div>
-
             {fallbackMode && (
-              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 text-xs font-medium text-amber-800">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
                 <AlertCircle className="h-3.5 w-3.5 text-amber-600" />
                 Local mode
               </div>
@@ -477,7 +400,7 @@ export default function App() {
           {notFoundSlug && (
             <div
               role="alert"
-              className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-sm"
+              className="flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
             >
               <span className="truncate font-mono font-medium">
                 {hostname}/{notFoundSlug} not found
@@ -493,12 +416,11 @@ export default function App() {
             </div>
           )}
 
-          {/* Vibrant Elevated Shortener Card */}
-          <section className="overflow-hidden rounded-[28px] border border-indigo-100 bg-white shadow-[0_4px_20px_rgba(15,23,42,0.04),0_20px_50px_-15px_rgba(79,70,229,0.14)]">
-            <div className="h-1 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400" />
-            <form onSubmit={handleSubmit} className="space-y-4 p-6 sm:p-7" noValidate>
-              <div className="group relative flex items-center">
-                <Link2 className="pointer-events-none absolute left-4 h-4 w-4 text-slate-400 transition group-focus-within:text-indigo-500" />
+          {/* Main Shortener Card — Exact Grid Alignment */}
+          <section className="rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
+            <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+              <div className="relative flex items-center">
+                <Link2 className="pointer-events-none absolute left-3.5 h-4 w-4 text-zinc-400" />
                 <input
                   id="destination-url"
                   type="url"
@@ -514,12 +436,12 @@ export default function App() {
                     if (error) setError(null);
                   }}
                   disabled={isSubmitting || isLimitReached}
-                  className="w-full rounded-2xl border border-slate-200/80 bg-slate-50/90 py-3.5 pl-11 pr-4 text-base text-slate-900 placeholder-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/15 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="h-[50px] w-full rounded-2xl border border-zinc-200 bg-zinc-50 pl-10 pr-4 text-base text-[#111113] placeholder-zinc-400 outline-none transition focus:border-zinc-900 focus:bg-white disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
-              <div className="flex items-stretch overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/90 transition focus-within:border-indigo-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-indigo-500/15">
-                <span className="flex shrink-0 items-center border-r border-slate-200/80 bg-indigo-50/70 px-3.5 font-mono text-[13px] font-semibold text-indigo-700">
+              <div className="flex h-[50px] items-stretch overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50 transition focus-within:border-zinc-900 focus-within:bg-white">
+                <span className="flex shrink-0 items-center border-r border-zinc-200 bg-zinc-100 px-3 font-mono text-[13px] text-zinc-600">
                   {hostname}/
                 </span>
                 <input
@@ -537,22 +459,22 @@ export default function App() {
                     if (error) setError(null);
                   }}
                   disabled={isSubmitting || isLimitReached}
-                  className="min-w-0 flex-1 bg-transparent px-3.5 py-3.5 font-mono text-base text-slate-900 placeholder-slate-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="min-w-0 flex-1 bg-transparent px-3 font-mono text-base text-[#111113] placeholder-zinc-400 outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 />
               </div>
 
               {error && (
                 <div
                   role="alert"
-                  className="flex items-center gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+                  className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
                 >
-                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-500" />
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
                   <span>{error}</span>
                 </div>
               )}
 
               {isLimitReached && (
-                <p className="pt-0.5 text-center text-xs font-medium text-indigo-700">
+                <p className="text-center text-xs font-medium text-zinc-500">
                   {LIMIT_MESSAGE}
                 </p>
               )}
@@ -560,7 +482,7 @@ export default function App() {
               <button
                 type="submit"
                 disabled={isSubmitting || isLimitReached}
-                className="mt-1 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#4f46e5] via-[#5b50f0] to-[#7c3aed] px-5 py-3.5 text-[14px] font-semibold tracking-[0.01em] text-white shadow-[0_10px_26px_-8px_rgba(79,70,229,0.55)] transition hover:brightness-105 active:scale-[0.985] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:bg-none disabled:text-slate-500 disabled:shadow-none"
+                className="flex h-[50px] w-full items-center justify-center gap-2 rounded-2xl bg-[#111113] text-sm font-semibold text-white transition hover:bg-zinc-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-500"
               >
                 {isSubmitting ? (
                   <>
@@ -575,73 +497,138 @@ export default function App() {
                 )}
               </button>
 
-              <p className="pt-2 text-center text-[12px] font-medium text-slate-400 select-none">
+              <p className="pt-1.5 text-center text-xs text-zinc-500 select-none">
                 Powered by{' '}
-                <span className="font-semibold text-slate-950">HematiteLabs</span>
+                <span className="font-semibold text-[#111113]">HematiteLabs</span>
               </p>
             </form>
           </section>
 
-          {/* Crisp Colorful My Links Section */}
-          <section className="mt-10">
-            <div className="mb-3.5 flex items-center justify-between px-1.5">
-              <h2 className="text-[13px] font-semibold text-slate-800">
+          {/* Symmetrical 3x2 Brand Strip — Flush With Card Edges */}
+          <div className="grid grid-cols-3 gap-2 select-none">
+            <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/70 bg-white text-[11px] font-medium text-zinc-700">
+              <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              Google
+            </span>
+
+            <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/70 bg-white text-[11px] font-medium text-zinc-700">
+              <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#F38020" d="M16.51 16.43c.16-.54.1-.98-.14-1.3-.23-.31-.62-.49-1.1-.51l-8.9-.12a.15.15 0 0 1-.12-.07.17.17 0 0 1-.02-.14.22.22 0 0 1 .2-.15l8.98-.12c1.06-.05 2.2-.91 2.6-1.95l.51-1.34a.42.42 0 0 0 .02-.22A5.86 5.86 0 0 0 7.05 9.15a2.62 2.62 0 0 0-1.85-.51 2.67 2.67 0 0 0-2.4 2.13c-.03.16-.04.33-.04.5A3.75 3.75 0 0 0 0 14.92a3.7 3.7 0 0 0 .04.56.18.18 0 0 0 .18.16h15.9a.22.22 0 0 0 .2-.15l.19-.66z"/>
+                <path fill="#FAAD3F" d="M19.37 11.42c-.08 0-.16 0-.24.01a.15.15 0 0 0-.13.1l-.35 1.2c-.16.54-.1.98.14 1.3.23.31.62.49 1.1.51l1.9.12a.15.15 0 0 1 .12.07.17.17 0 0 1 .02.14.22.22 0 0 1-.2.15l-1.98.12c-1.06.05-2.2.91-2.6 1.95l-.14.37a.11.11 0 0 0 .1.15h6.55a.18.18 0 0 0 .18-.13 4.35 4.35 0 0 0-4.47-5.06z"/>
+              </svg>
+              Cloudflare
+            </span>
+
+            <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/70 bg-white text-[11px] font-medium text-zinc-700">
+              <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="neon-frame-grad" x1="2" y1="2" x2="18" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#00E5FF"/>
+                    <stop offset="100%" stopColor="#34E89E"/>
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M18.4 3.5H6A2.5 2.5 0 0 0 3.5 6v12A2.5 2.5 0 0 0 6 20.5h6.6"
+                  stroke="url(#neon-frame-grad)"
+                  strokeWidth="3.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M12.6 20.5v-9.4a1.1 1.1 0 0 1 1.95-.68l4.2 5.45a1.1 1.1 0 0 0 1.95-.68V6A2.5 2.5 0 0 0 18.2 3.5"
+                  stroke="#61F94E"
+                  strokeWidth="3.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              Neon
+            </span>
+
+            <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/70 bg-white text-[11px] font-medium text-zinc-700">
+              <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#111113" d="M5.5 3.2 19.2 11a.9.9 0 0 1-.1 1.6l-6.1 2.2-2.2 6.1a.9.9 0 0 1-1.6.1L4.2 4.3a.9.9 0 0 1 1.3-1.1z"/>
+                <circle cx="17.5" cy="17.5" r="2.5" fill="#111113"/>
+              </svg>
+              Pntr.Dev
+            </span>
+
+            <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/70 bg-white text-[11px] font-medium text-zinc-700">
+              <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+              GitHub
+            </span>
+
+            <span className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-zinc-200/70 bg-white text-[11px] font-medium text-zinc-700">
+              <svg className="-mt-[1px] h-[14px] w-[14px] shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#111113" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>
+              </svg>
+              Apple
+            </span>
+          </div>
+
+          {/* My Links Section — Same Exact Width & Alignment */}
+          <section className="pt-2">
+            <div className="mb-3 flex items-center justify-between px-1">
+              <h2 className="text-[13px] font-semibold text-[#111113]">
                 My Links
               </h2>
-              <span className="rounded-full border border-indigo-200/80 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-indigo-700">
-                {links.length}/{MAX_LINKS}
+              <span className="text-xs font-medium tabular-nums text-zinc-500">
+                {links.length} / {MAX_LINKS}
               </span>
             </div>
 
             {links.length === 0 ? (
-              <div className="rounded-[24px] border border-dashed border-indigo-200/80 bg-white/75 px-6 py-10 text-center">
-                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-500">
-                  <QrCode className="h-5 w-5" />
-                </div>
-                <p className="text-[13px] font-medium text-slate-500">
-                  No links yet
-                </p>
+              <div className="rounded-3xl border border-dashed border-zinc-300/80 bg-white/70 px-6 py-8 text-center">
+                <QrCode className="mx-auto mb-2 h-5 w-5 text-zinc-400" />
+                <p className="text-xs font-medium text-zinc-500">No links yet</p>
               </div>
             ) : (
-              <ul className="space-y-3.5">
+              <ul className="space-y-3">
                 {links.map((link) => {
                   const isCopied = copiedSlug === link.slug;
                   const isDeleting = deletingSlug === link.slug;
                   return (
                     <li
                       key={link.slug}
-                      className="rounded-[24px] border border-slate-200/80 bg-white p-5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] transition hover:border-indigo-200"
+                      className="rounded-3xl border border-zinc-200/80 bg-white p-4 shadow-[0_1px_3px_rgba(0,0,0,0.03)]"
                     >
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center justify-between gap-2">
                         <a
                           href={getShortUrl(link.slug)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="truncate font-mono text-[15px] font-bold tracking-[-0.015em] text-indigo-600 transition hover:text-violet-600"
+                          className="truncate font-mono text-[15px] font-semibold text-[#111113] hover:text-zinc-600"
                         >
                           {getDisplayShortUrl(link.slug)}
                         </a>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-1 text-xs font-semibold tabular-nums text-emerald-700">
-                          <MousePointerClick className="h-3 w-3 text-emerald-600" />
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium tabular-nums text-zinc-700">
+                          <MousePointerClick className="h-3 w-3 text-zinc-500" />
                           {link.clicks}
                         </span>
                       </div>
 
                       <p
-                        className="mt-1.5 truncate text-[12px] text-slate-500"
+                        className="mt-1 truncate text-xs text-zinc-500"
                         title={link.original_url}
                       >
                         {link.original_url}
                       </p>
 
-                      <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-3.5">
+                      <div className="mt-3.5 grid grid-cols-[1fr_1fr_40px_40px] gap-2 border-t border-zinc-100 pt-3">
                         <button
                           type="button"
                           onClick={() => void handleCopy(link)}
-                          className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition active:scale-[0.98] sm:flex-none ${
+                          className={`flex h-10 items-center justify-center gap-1.5 rounded-xl border text-xs font-medium transition ${
                             isCopied
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                              : 'border-slate-200/80 bg-slate-50 text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700'
+                              : 'border-zinc-200 bg-zinc-50 text-zinc-800 hover:bg-zinc-100'
                           }`}
                         >
                           {isCopied ? (
@@ -655,7 +642,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setQrLink(link)}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 active:scale-[0.98] sm:flex-none"
+                          className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 text-xs font-medium text-zinc-800 transition hover:bg-zinc-100"
                         >
                           <QrCode className="h-3.5 w-3.5" />
                           QR
@@ -666,7 +653,7 @@ export default function App() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Open link"
-                          className="inline-flex items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 text-slate-700 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700 active:scale-[0.98]"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
@@ -676,7 +663,7 @@ export default function App() {
                           onClick={() => void handleDelete(link)}
                           disabled={isDeleting}
                           aria-label={`Delete ${link.slug}`}
-                          className="ml-auto inline-flex items-center justify-center rounded-xl border border-slate-200/80 bg-white p-2.5 text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 active:scale-[0.98] disabled:opacity-50"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                         >
                           {isDeleting ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -694,85 +681,82 @@ export default function App() {
         </main>
       </div>
 
-      {/* Vibrant QR Modal */}
+      {/* Clean QR Modal */}
       {qrLink && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 p-5 backdrop-blur-lg"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-sm"
           onClick={() => setQrLink(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="qr-modal-title"
         >
           <div
-            className="w-full max-w-[328px] overflow-hidden rounded-[28px] border border-indigo-100 bg-white shadow-[0_32px_70px_-14px_rgba(15,23,42,0.28)]"
+            className="w-full max-w-[320px] rounded-3xl border border-zinc-200 bg-white p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-1 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-sky-400" />
-            <div className="p-6">
-              <div className="mb-5 flex items-center justify-between gap-3">
-                <p
-                  id="qr-modal-title"
-                  className="truncate font-mono text-sm font-bold text-indigo-600"
-                >
-                  {getDisplayShortUrl(qrLink.slug)}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setQrLink(null)}
-                  aria-label="Close"
-                  className="rounded-xl p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-900"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              <div
-                ref={qrWrapperRef}
-                className="mx-auto flex items-center justify-center rounded-2xl border border-indigo-100 bg-indigo-50/30 p-5"
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <p
+                id="qr-modal-title"
+                className="truncate font-mono text-sm font-semibold text-[#111113]"
               >
-                <QRCodeCanvas
-                  value={qrLink.localOnly ? qrLink.original_url : getShortUrl(qrLink.slug)}
-                  size={212}
-                  level="H"
-                  includeMargin={false}
-                  bgColor="#ffffff"
-                  fgColor="#0f172a"
-                />
-              </div>
+                {getDisplayShortUrl(qrLink.slug)}
+              </p>
+              <button
+                type="button"
+                onClick={() => setQrLink(null)}
+                aria-label="Close"
+                className="rounded-xl p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-900"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
 
-              <div className="mt-5 flex gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleDownloadQr}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#4f46e5] via-[#5b50f0] to-[#7c3aed] px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(79,70,229,0.5)] transition hover:brightness-105 active:scale-[0.985]"
-                >
-                  <Download className="h-4 w-4" />
-                  Download PNG
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleCopy(qrLink)}
-                  className="flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 active:scale-[0.985]"
-                  aria-label="Copy"
-                >
-                  {copiedSlug === qrLink.slug ? (
-                    <Check className="h-4 w-4 text-emerald-600" />
-                  ) : (
-                    <Copy className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
+            <div
+              ref={qrWrapperRef}
+              className="mx-auto flex items-center justify-center rounded-2xl border border-zinc-100 bg-white p-4"
+            >
+              <QRCodeCanvas
+                value={qrLink.localOnly ? qrLink.original_url : getShortUrl(qrLink.slug)}
+                size={212}
+                level="H"
+                includeMargin={false}
+                bgColor="#ffffff"
+                fgColor="#111113"
+              />
+            </div>
+
+            <div className="mt-4 grid grid-cols-[1fr_48px] gap-2">
+              <button
+                type="button"
+                onClick={handleDownloadQr}
+                className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#111113] text-sm font-semibold text-white transition hover:bg-zinc-800"
+              >
+                <Download className="h-4 w-4" />
+                Download PNG
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleCopy(qrLink)}
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 text-zinc-800 transition hover:bg-zinc-100"
+                aria-label="Copy"
+              >
+                {copiedSlug === qrLink.slug ? (
+                  <Check className="h-4 w-4 text-emerald-600" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Vibrant Floating Toast */}
+      {/* Calm Toast */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-7 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white shadow-[0_12px_30px_-6px_rgba(79,70,229,0.4)]"
+          className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#111113] px-4 py-2 text-xs font-medium text-white shadow-lg"
         >
           {toast}
         </div>
