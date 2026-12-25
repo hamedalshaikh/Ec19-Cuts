@@ -1,4 +1,4 @@
-export const MAX_LINKS_PER_OWNER = 2;
+export const MAX_LINKS_PER_OWNER = 10;
 
 export const RESERVED_SLUGS = new Set([
   'api',

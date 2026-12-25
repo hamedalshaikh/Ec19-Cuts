@@ -1,6 +1,6 @@
 import type { SavedLink } from '../types';
 
-export const MAX_LINKS = 2;
+export const MAX_LINKS = 10;
 
 const LINKS_STORAGE_KEY = 'ec19_cuts_links_v1';
 const OWNER_STORAGE_KEY = 'ec19_cuts_owner_id_v1';

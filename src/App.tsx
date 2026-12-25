@@ -26,7 +26,7 @@ import {
   validateClientUrl,
 } from './lib/storage';
 
-const LIMIT_MESSAGE = 'Limit reached (2/2). Delete a link to add another.';
+const LIMIT_MESSAGE = 'Limit reached (10/10). Delete a link to add another.';
 
 export default function App() {
   const [origin] = useState<string>(() =>

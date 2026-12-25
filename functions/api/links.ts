@@ -89,7 +89,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 
 /**
  * POST /api/links
- * Creates a shortened link in Neon PostgreSQL while enforcing max 2 links per owner_id,
+ * Creates a shortened link in Neon PostgreSQL while enforcing max 10 links per owner_id,
  * same-origin protection, payload size limit, bot blocking, and rate limiting.
  */
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
@@ -167,7 +167,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     if (activeCount >= MAX_LINKS_PER_OWNER) {
       return jsonResponse(
         {
-          error: 'Limit reached (2/2). Delete a link to add another.',
+          error: 'Limit reached (10/10). Delete a link to add another.',
           limitReached: true,
         },
         403
